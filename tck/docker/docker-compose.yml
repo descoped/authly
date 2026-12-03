@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: conformance
       POSTGRES_PASSWORD: conformance_pass
     volumes:
-      - conformance_db_data:/var/lib/postgresql/data
+      - conformance_db_data:/var/lib/postgresql
     networks:
       - conformance-network
     healthcheck:
@@ -117,7 +117,7 @@ services:
       POSTGRES_USER: authly
       POSTGRES_PASSWORD: authly
     volumes:
-      - authly_db_data:/var/lib/postgresql/data
+      - authly_db_data:/var/lib/postgresql
       - ../../docker-postgres/init-db-and-user.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
       - conformance-network
