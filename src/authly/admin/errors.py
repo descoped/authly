@@ -13,7 +13,7 @@ Design Principles:
 """
 
 import logging
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 from uuid import uuid4
 
@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 logger = logging.getLogger(__name__)
 
 
-class AdminErrorCode(str, Enum):
+class AdminErrorCode(StrEnum):
     """
     Standardized error codes for admin operations.
 

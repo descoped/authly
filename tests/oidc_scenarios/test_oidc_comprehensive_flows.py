@@ -12,9 +12,9 @@ This module implements the missing comprehensive OIDC tests identified in OIDC_B
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+import jwt
 import pytest
 from fastapi_testing import AsyncTestServer
-from jose import jwt
 
 from authly.auth.core import get_password_hash
 from authly.oauth.authorization_code_repository import AuthorizationCodeRepository

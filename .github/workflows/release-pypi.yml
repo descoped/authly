@@ -40,7 +40,7 @@ jobs:
         python-version: ${{ env.PYTHON_VERSION }}
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.4.0
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Verify version consistency
       run: |
@@ -72,7 +72,7 @@ jobs:
         python-version: ${{ env.PYTHON_VERSION }}
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.4.0
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Install dependencies
       run: |
@@ -138,7 +138,7 @@ jobs:
         python-version: ${{ env.PYTHON_VERSION }}
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.4.0
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Build package
       run: |
@@ -307,10 +307,10 @@ jobs:
       id: check-postgres-builder
       run: |
         # PostgreSQL version tag - update this when PostgreSQL version changes
-        # This should match the version in Dockerfile.standalone (line 29)
+        # This should match the version in Dockerfile.standalone (ARG PG_VERSION)
         # When updating, also increment to force a rebuild of the cached image
-        PG_VERSION="17.2"
-        PG_TAG="postgres-builder-${PG_VERSION}-alpine3.22"
+        PG_VERSION="18.7"
+        PG_TAG="postgres-builder-${PG_VERSION}-alpine3.24"
         
         # Try to pull the postgres-builder image from GitHub packages
         # This image should be pre-built by the build-postgres-cache.yml workflow

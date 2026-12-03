@@ -7,8 +7,8 @@ echo "Testing postgres-builder caching mechanism..."
 echo ""
 
 # Define the postgres-builder tag
-PG_VERSION="17.2"
-PG_TAG="postgres-builder-${PG_VERSION}-alpine3.22"
+PG_VERSION="18.7"
+PG_TAG="postgres-builder-${PG_VERSION}-alpine3.24"
 REGISTRY="ghcr.io/descoped"
 
 echo "1. Building postgres-builder stage locally..."

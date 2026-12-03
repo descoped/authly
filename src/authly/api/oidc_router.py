@@ -547,10 +547,10 @@ async def oidc_end_session(
                 IDTokenGenerator(config)
 
                 # Decode token without full validation (we just need client_id)
-                from jose import jwt
+                import jwt
 
                 # Get claims without verification for hint processing
-                unverified_claims = jwt.get_unverified_claims(id_token_hint)
+                unverified_claims = jwt.decode(id_token_hint, options={"verify_signature": False})
 
                 if "aud" in unverified_claims:
                     # Get client_id from audience claim (can be string or list)

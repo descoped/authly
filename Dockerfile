@@ -1,5 +1,5 @@
 # Multi-stage Dockerfile for Authly authentication service
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 # Build arguments for flexible installation
 ARG USE_WHEEL=false
@@ -67,7 +67,7 @@ RUN if [ -f "/tmp/has_wheels" ] && [ "$(cat /tmp/has_wheels)" = "true" ] && ls /
     fi
 
 # Production stage
-FROM python:3.14-slim AS production
+FROM python:3.15-slim AS production
 
 # Pass build argument to production stage
 ARG USE_WHEEL=false
@@ -106,7 +106,7 @@ RUN if [ "$USE_WHEEL" = "true" ]; then \
     fi
 
 # Copy Python packages from builder (wheel builds install system-wide)
-COPY --from=builder /usr/local/lib/python3.13/site-packages/ /usr/local/lib/python3.13/site-packages/
+COPY --from=builder /usr/local/lib/python3.15/site-packages/ /usr/local/lib/python3.15/site-packages/
 
 # Copy executables from builder (for wheel build entry points)
 COPY --from=builder /usr/local/bin/ /usr/local/bin/

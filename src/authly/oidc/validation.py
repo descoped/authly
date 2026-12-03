@@ -228,7 +228,7 @@ class OIDCValidator:
         scope_result = OIDCValidator.validate_oidc_scopes(scopes)
 
         # Validate response type
-        rt_valid, flow_type, rt_errors = OIDCValidator.validate_response_type(response_type)
+        _rt_valid, flow_type, rt_errors = OIDCValidator.validate_response_type(response_type)
         scope_result.errors.extend(rt_errors)
 
         # Update flow type from response type validation
@@ -414,7 +414,7 @@ def validate_mixed_scopes(scopes: list[str]) -> OIDCValidationResult:
     Returns:
         OIDCValidationResult with validation details
     """
-    oauth_scopes, oidc_scopes = OIDCScopeProcessor.separate_oauth_and_oidc_scopes(scopes)
+    _oauth_scopes, oidc_scopes = OIDCScopeProcessor.separate_oauth_and_oidc_scopes(scopes)
 
     # For now, focus on OIDC validation
     # OAuth scope validation is handled by the existing OAuth system

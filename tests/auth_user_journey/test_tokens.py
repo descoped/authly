@@ -2,7 +2,7 @@ import pytest
 from psycopg import AsyncConnection, AsyncTransaction
 from psycopg_pool import AsyncConnectionPool
 from psycopg_toolkit import TransactionManager
-from testcontainers.postgres import PostgresContainer
+from testcontainers.community.postgres import PostgresContainer
 
 
 def test_postgres(postgres_container: PostgresContainer):

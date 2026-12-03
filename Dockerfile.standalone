@@ -13,14 +13,14 @@
 
 # Allow using a pre-built postgres-builder image for caching
 ARG POSTGRES_BUILDER_IMAGE=""
-ARG PG_VERSION=17.2
-ARG ALPINE_VERSION=3.22
+ARG PG_VERSION=18.7
+ARG ALPINE_VERSION=3.24
 
 # Build stage for minimal PostgreSQL
 FROM alpine:${ALPINE_VERSION} AS postgres-builder-build
 
 # Re-declare ARG for use within this stage
-ARG PG_VERSION=17.2
+ARG PG_VERSION=18.7
 
 # Install build dependencies
 RUN apk add --no-cache \
@@ -75,7 +75,7 @@ RUN strip /opt/postgresql/bin/* 2>/dev/null || true && \
 FROM ${POSTGRES_BUILDER_IMAGE:-postgres-builder-build} AS postgres-builder
 
 # Build stage for Python dependencies using uv
-FROM python:3.14-alpine AS python-builder
+FROM python:3.15-alpine${ALPINE_VERSION} AS python-builder
 
 # Install build dependencies 
 RUN apk add --no-cache \
@@ -112,10 +112,10 @@ RUN uv sync --group dev && \
     du -sh .venv
 
 # Final stage - minimal runtime
-FROM alpine:3.22
+FROM alpine:${ALPINE_VERSION}
 
 # S6 Overlay version
-ARG S6_OVERLAY_VERSION=3.2.0.2
+ARG S6_OVERLAY_VERSION=3.2.3.2
 
 # Install s6-overlay
 ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz /tmp
@@ -160,15 +160,15 @@ RUN apk add --no-cache \
 
 # Copy all binaries and resources from builders
 COPY --from=postgres-builder /opt/postgresql /opt/postgresql
-COPY --from=python-builder /usr/local/bin/python3.13 /usr/local/bin/
-COPY --from=python-builder /usr/local/lib/python3.13 /usr/local/lib/python3.13
-COPY --from=python-builder /usr/local/lib/libpython3.13.so* /usr/local/lib/
+COPY --from=python-builder /usr/local/bin/python3.15 /usr/local/bin/
+COPY --from=python-builder /usr/local/lib/python3.15 /usr/local/lib/python3.15
+COPY --from=python-builder /usr/local/lib/libpython3.15.so* /usr/local/lib/
 COPY --from=python-builder /build/.venv /opt/venv
 COPY --from=python-builder /usr/local/bin/uv /usr/local/bin/uv
 
 # Set environment variables
 ENV PATH=/opt/postgresql/bin:/opt/venv/bin:$PATH
-ENV PYTHONPATH=/app:/opt/venv/lib/python3.13/site-packages
+ENV PYTHONPATH=/app:/opt/venv/lib/python3.15/site-packages
 
 # Create authly user and directories
 RUN addgroup -g 1000 authly && \

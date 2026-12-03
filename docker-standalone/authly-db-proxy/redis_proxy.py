@@ -9,7 +9,7 @@ import os
 from typing import Any
 
 import aiohttp
-import aioredis
+import redis.asyncio as aioredis
 from aiohttp import web
 
 logging.basicConfig(level=logging.INFO)
@@ -103,7 +103,7 @@ class AuthlyRedisProxy:
                 return web.json_response({"error": f"Command {command} requires cache:write scope"}, status=403)
 
             # Connect to Redis
-            redis = await aioredis.create_redis_pool(self.redis_url)
+            redis = aioredis.from_url(self.redis_url)
 
             try:
                 # Add user context as key prefix for isolation
@@ -115,7 +115,7 @@ class AuthlyRedisProxy:
                     args[0] = user_prefix + args[0]
 
                 # Execute command
-                result = await redis.execute(command, *args)
+                result = await redis.execute_command(command, *args)
 
                 # Format response
                 if isinstance(result, bytes):
@@ -126,8 +126,7 @@ class AuthlyRedisProxy:
                 return web.json_response({"result": result, "command": command, "user": username})
 
             finally:
-                redis.close()
-                await redis.wait_closed()
+                await redis.aclose()
 
         except Exception as e:
             logger.error(f"Redis error: {e}")

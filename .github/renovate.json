@@ -48,7 +48,7 @@
       ],
       "matchPackageNames": [
         "cryptography",
-        "python-jose",
+        "pyjwt",
         "pydantic"
       ],
       "automerge": false,

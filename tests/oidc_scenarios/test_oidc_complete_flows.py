@@ -9,9 +9,9 @@ from datetime import UTC, datetime
 from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
 
+import jwt
 import pytest
 from fastapi_testing import AsyncTestServer
-from jose import jwt
 from psycopg_toolkit import TransactionManager
 
 from authly.auth.core import get_password_hash

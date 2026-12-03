@@ -73,9 +73,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    - OAuth 2.1: Implemented with full error compliance but not officially certified
    - Always clarify this is not officially certified when discussing compliance
 
-5. **Git Rules**: You may read from git history, but never write to git. The user handles this manually. Provide semantic commit messages when asked.
-
-6. **Feature Status Accuracy**: 
+5. **Feature Status Accuracy**: 
    - Mark features as "implemented" only if fully working with tests
    - Mark as "partial" if some aspects work but others don't
    - Mark as "planned" if not yet started

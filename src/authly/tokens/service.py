@@ -8,9 +8,9 @@ from uuid import UUID, uuid4
 if TYPE_CHECKING:
     from authly.oauth.client_repository import ClientRepository
 
+import jwt
 from fastapi import HTTPException
-from jose import jwt
-from jose.exceptions import JWTError
+from jwt import PyJWTError
 from psycopg_toolkit import RecordNotFoundError
 from starlette import status
 
@@ -419,7 +419,7 @@ class TokenService:
         except HTTPException:
             # Let HTTPExceptions pass through
             raise
-        except JWTError as e:
+        except PyJWTError as e:
             # Track JWT error
             if METRICS_ENABLED and metrics:
                 duration = time.time() - start_time
@@ -476,7 +476,7 @@ class TokenService:
 
             return invalidated_count
 
-        except JWTError as e:
+        except PyJWTError as e:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid authentication credentials"
             ) from e

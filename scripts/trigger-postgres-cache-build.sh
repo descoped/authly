@@ -18,8 +18,8 @@ echo "  ✅ Cached for release workflow"
 echo ""
 
 # Default values
-PG_VERSION="${1:-17.2}"
-ALPINE_VERSION="${2:-3.22}"
+PG_VERSION="${1:-18.7}"
+ALPINE_VERSION="${2:-3.24}"
 
 echo "PostgreSQL version: $PG_VERSION"
 echo "Alpine version: $ALPINE_VERSION"

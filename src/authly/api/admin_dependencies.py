@@ -10,9 +10,10 @@ implementing the two-layer security model:
 import logging
 from typing import TYPE_CHECKING
 
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
+from jwt import PyJWTError
 
 from authly.api.users_dependencies import get_current_user
 from authly.core.dependencies import get_config
@@ -138,7 +139,7 @@ def require_admin_scope(required_scope: str):
         except HTTPException:
             # Let HTTPExceptions pass through
             raise
-        except JWTError as e:
+        except PyJWTError as e:
             logger.warning(f"JWT validation failed for admin scope check: {e}")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

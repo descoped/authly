@@ -20,7 +20,7 @@ EOF
 # Configure shell environment for authly user
 cat >> /home/authly/.bashrc << 'EOF'
 export PATH="/opt/venv/bin:/usr/local/bin:$PATH"
-export PYTHONPATH="/app:/opt/venv/lib/python3.13/site-packages"
+export PYTHONPATH="/app:/opt/venv/lib/python3.15/site-packages"
 
 # Enhanced TTY colors and terminal settings
 export TERM=xterm-256color

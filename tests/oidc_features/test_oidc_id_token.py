@@ -7,9 +7,9 @@ This module tests the OpenID Connect ID token generation and validation.
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+import jwt
 import pytest
 from fastapi import HTTPException
-from jose import jwt
 
 from authly.oauth.models import OAuthClientModel
 from authly.oidc.id_token import (
@@ -79,7 +79,7 @@ class TestIDTokenGenerator:
         assert len(token) > 0
 
         # Decode token to verify structure
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
 
         # Check required claims
         assert claims[IDTokenClaims.ISS] == generator.issuer
@@ -96,7 +96,7 @@ class TestIDTokenGenerator:
 
         token = generator.generate_id_token(user=test_user, client=test_client, scopes=scopes, nonce=nonce)
 
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
         assert claims[IDTokenClaims.NONCE] == nonce
 
     def test_generate_id_token_with_auth_time(self, generator, test_user, test_client):
@@ -106,7 +106,7 @@ class TestIDTokenGenerator:
 
         token = generator.generate_id_token(user=test_user, client=test_client, scopes=scopes, auth_time=auth_time)
 
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
         assert claims[IDTokenClaims.AUTH_TIME] == int(auth_time.timestamp())
 
     def test_generate_id_token_with_profile_claims(self, generator, test_user, test_client):
@@ -115,7 +115,7 @@ class TestIDTokenGenerator:
 
         token = generator.generate_id_token(user=test_user, client=test_client, scopes=scopes)
 
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
 
         # Should include profile claims
         assert claims.get("preferred_username") == test_user.username
@@ -127,7 +127,7 @@ class TestIDTokenGenerator:
 
         token = generator.generate_id_token(user=test_user, client=test_client, scopes=scopes)
 
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
 
         # Should include email claims
         assert claims.get("email") == test_user.email
@@ -142,7 +142,7 @@ class TestIDTokenGenerator:
             user=test_user, client=test_client, scopes=scopes, additional_claims=additional_claims
         )
 
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
 
         # Should include additional claims
         assert claims.get("custom_claim") == "custom_value"
@@ -332,7 +332,7 @@ class TestIDTokenService:
         assert len(token) > 0
 
         # Verify token structure
-        claims = jwt.get_unverified_claims(token)
+        claims = jwt.decode(token, options={"verify_signature": False})
         assert claims[IDTokenClaims.SUB] == str(test_user.id)
         assert claims[IDTokenClaims.AUD] == str(test_client.client_id)
 

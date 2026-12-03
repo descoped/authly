@@ -195,7 +195,7 @@ class TestQueryOptimization:
                 assert "testuser_" in user_data["username"].lower()
 
             # Test family name search
-            family_results, family_total, _ = await user_repo.get_optimized_admin_listing(
+            family_results, _family_total, _ = await user_repo.get_optimized_admin_listing(
                 filters={"family_name": "User0"}, skip=0, limit=25
             )
 
