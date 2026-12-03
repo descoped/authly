@@ -17,7 +17,7 @@ import uvicorn
 from fastapi import FastAPI
 from psycopg_pool import AsyncConnectionPool
 from psycopg_toolkit import Database, DatabaseSettings
-from testcontainers.postgres import PostgresContainer
+from testcontainers.community.postgres import PostgresContainer
 
 from authly.app import create_embedded_app
 from authly.auth import get_password_hash
@@ -105,7 +105,7 @@ async def run_embedded_server(host: str = "0.0.0.0", port: int = 8000, seed: boo
 
     # Create PostgreSQL container with proper configuration
     postgres = PostgresContainer(
-        image="pgvector/pgvector:pg17", username="authly", password="authly", dbname="authly"
+        image="pgvector/pgvector:pg18", username="authly", password="authly", dbname="authly"
     ).with_env("POSTGRES_HOST_AUTH_METHOD", "trust")
 
     # Add volume mapping for SQL initialization scripts

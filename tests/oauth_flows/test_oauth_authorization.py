@@ -76,7 +76,7 @@ class TestAuthorizationService:
             await scope_repo.create_scope(scope_data)
 
             # Generate PKCE pair
-            code_verifier, code_challenge = generate_pkce_pair()
+            _code_verifier, code_challenge = generate_pkce_pair()
 
             # Create authorization request
             auth_request = OAuthAuthorizationRequest(
@@ -109,7 +109,7 @@ class TestAuthorizationService:
             auth_service = AuthorizationService(client_repo, scope_repo, auth_code_repo)
 
             # Generate PKCE pair
-            code_verifier, code_challenge = generate_pkce_pair()
+            _code_verifier, code_challenge = generate_pkce_pair()
 
             # Create authorization request with non-existent client
             auth_request = OAuthAuthorizationRequest(
@@ -152,7 +152,7 @@ class TestAuthorizationService:
             created_client = await client_repo.create_client(client_data)
 
             # Generate PKCE pair
-            code_verifier, code_challenge = generate_pkce_pair()
+            _code_verifier, code_challenge = generate_pkce_pair()
 
             # Create authorization request with invalid redirect URI
             auth_request = OAuthAuthorizationRequest(
@@ -209,7 +209,7 @@ class TestAuthorizationService:
             created_client = await client_repo.create_client(client_data)
 
             # Generate PKCE pair
-            code_verifier, code_challenge = generate_pkce_pair()
+            _code_verifier, code_challenge = generate_pkce_pair()
 
             # Create consent request
             consent_request = UserConsentRequest(
@@ -347,7 +347,7 @@ class TestAuthorizationService:
             created_client = await client_repo.create_client(client_data)
 
             # Generate PKCE pairs (different ones)
-            code_verifier, code_challenge = generate_pkce_pair()
+            _code_verifier, code_challenge = generate_pkce_pair()
             wrong_verifier, _ = generate_pkce_pair()
 
             # Create authorization code
@@ -419,7 +419,7 @@ class TestAuthorizationModels:
 
     def test_authorization_request_validation(self):
         """Test authorization request model validation."""
-        code_verifier, code_challenge = generate_pkce_pair()
+        _code_verifier, code_challenge = generate_pkce_pair()
 
         # Valid request
         request = OAuthAuthorizationRequest(
@@ -439,7 +439,7 @@ class TestAuthorizationModels:
     def test_authorization_request_invalid_pkce(self):
         """Test authorization request with invalid PKCE parameters."""
         # Create request with minimum valid length but test validation logic
-        code_verifier, code_challenge = generate_pkce_pair()
+        _code_verifier, code_challenge = generate_pkce_pair()
 
         request = OAuthAuthorizationRequest(
             response_type=ResponseType.CODE,
@@ -458,7 +458,7 @@ class TestAuthorizationModels:
 
     def test_user_consent_request(self):
         """Test user consent request model."""
-        code_verifier, code_challenge = generate_pkce_pair()
+        _code_verifier, code_challenge = generate_pkce_pair()
 
         consent = UserConsentRequest(
             client_id="test_client",

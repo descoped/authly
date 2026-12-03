@@ -538,10 +538,10 @@ docker compose up -d
 1. **Fix volume permissions:**
    ```bash
    # Check volume permissions
-   docker compose exec postgres ls -la /var/lib/postgresql/data
+   docker compose exec postgres ls -la /var/lib/postgresql
    
    # Fix PostgreSQL permissions
-   docker compose exec postgres chown -R postgres:postgres /var/lib/postgresql/data
+   docker compose exec postgres chown -R postgres:postgres /var/lib/postgresql
    ```
 
 ## 🔧 Redis Issues

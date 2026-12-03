@@ -1,18 +1,18 @@
 from datetime import UTC, datetime
-from enum import Enum
+from enum import StrEnum
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
 
-class ClientType(str, Enum):
+class ClientType(StrEnum):
     """OAuth 2.1 client types"""
 
     CONFIDENTIAL = "confidential"  # Can securely store credentials
     PUBLIC = "public"  # Cannot securely store credentials (e.g., mobile/SPA)
 
 
-class TokenEndpointAuthMethod(str, Enum):
+class TokenEndpointAuthMethod(StrEnum):
     """OAuth 2.1 token endpoint authentication methods"""
 
     CLIENT_SECRET_BASIC = "client_secret_basic"  # HTTP Basic auth
@@ -20,7 +20,7 @@ class TokenEndpointAuthMethod(str, Enum):
     NONE = "none"  # No authentication (public clients with PKCE)
 
 
-class IDTokenSigningAlgorithm(str, Enum):
+class IDTokenSigningAlgorithm(StrEnum):
     """OpenID Connect ID token signing algorithms"""
 
     RS256 = "RS256"  # RSA using SHA-256 (default and recommended)
@@ -28,14 +28,14 @@ class IDTokenSigningAlgorithm(str, Enum):
     ES256 = "ES256"  # ECDSA using P-256 and SHA-256
 
 
-class SubjectType(str, Enum):
+class SubjectType(StrEnum):
     """OpenID Connect subject identifier types"""
 
     PUBLIC = "public"  # Same sub value for all clients
     PAIRWISE = "pairwise"  # Different sub value per client
 
 
-class GrantType(str, Enum):
+class GrantType(StrEnum):
     """OAuth 2.1 supported grant types"""
 
     AUTHORIZATION_CODE = "authorization_code"
@@ -43,19 +43,19 @@ class GrantType(str, Enum):
     # Note: OAuth 2.1 deprecates implicit and password grants
 
 
-class ResponseType(str, Enum):
+class ResponseType(StrEnum):
     """OAuth 2.1 supported response types"""
 
     CODE = "code"  # Authorization code flow
 
 
-class CodeChallengeMethod(str, Enum):
+class CodeChallengeMethod(StrEnum):
     """PKCE code challenge methods - OAuth 2.1 only allows S256"""
 
     S256 = "S256"  # SHA256 hash (OAuth 2.1 requirement)
 
 
-class ResponseMode(str, Enum):
+class ResponseMode(StrEnum):
     """OpenID Connect response modes"""
 
     QUERY = "query"
@@ -63,7 +63,7 @@ class ResponseMode(str, Enum):
     FORM_POST = "form_post"
 
 
-class Display(str, Enum):
+class Display(StrEnum):
     """OpenID Connect display parameter values"""
 
     PAGE = "page"
@@ -72,7 +72,7 @@ class Display(str, Enum):
     WAP = "wap"
 
 
-class Prompt(str, Enum):
+class Prompt(StrEnum):
     """OpenID Connect prompt parameter values"""
 
     NONE = "none"
@@ -427,7 +427,7 @@ class OAuthAuthorizationErrorResponse(BaseModel):
 
 
 # OAuth 2.1 Error Codes (RFC 6749 Section 4.1.2.1)
-class AuthorizationError(str, Enum):
+class AuthorizationError(StrEnum):
     """OAuth 2.1 Authorization Error Codes"""
 
     INVALID_REQUEST = "invalid_request"

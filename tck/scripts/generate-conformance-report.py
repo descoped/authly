@@ -329,7 +329,7 @@ def main():
     version = get_next_version()
     print(f"📝 Generating Conformance Report v{version}")
 
-    report_path, issues = generate_report(version, tag)
+    _report_path, issues = generate_report(version, tag)
 
     # Update README index
     update_readme(version, issues)

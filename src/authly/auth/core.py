@@ -3,7 +3,8 @@ import secrets
 from datetime import UTC, datetime, timedelta
 
 import bcrypt
-from jose import JWTError, jwt
+import jwt
+from jwt import PyJWTError
 
 from authly.config import AuthlyConfig
 
@@ -20,6 +21,16 @@ except ImportError:
     metrics = None
 
 
+# bcrypt only uses the first 72 bytes of a password. bcrypt 5 raises ValueError for longer
+# input instead of truncating it, so truncate here as bcrypt 4 did: existing hashes keep
+# verifying, and a long password is not a server error.
+BCRYPT_MAX_PASSWORD_BYTES = 72
+
+
+def _bcrypt_password(password: str) -> bytes:
+    return password.encode("utf-8")[:BCRYPT_MAX_PASSWORD_BYTES]
+
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a password against its hash."""
     import time
@@ -28,7 +39,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
     try:
         result = bcrypt.checkpw(
-            plain_password.encode("utf-8"),
+            _bcrypt_password(plain_password),
             hashed_password.encode("utf-8") if isinstance(hashed_password, str) else hashed_password,
         )
 
@@ -49,7 +60,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 def get_password_hash(password: str) -> str:
     """Generate password hash."""
-    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    return bcrypt.hashpw(_bcrypt_password(password), bcrypt.gensalt()).decode("utf-8")
 
 
 def create_access_token(
@@ -177,7 +188,7 @@ def decode_token(token: str, secret_key: str, algorithm: str = "HS256") -> dict:
             )
 
         return payload
-    except JWTError as e:
+    except PyJWTError as e:
         # Track token validation failures
         if METRICS_ENABLED and metrics:
             duration = time.time() - start_time

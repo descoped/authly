@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
     volumes:
-      - postgres_prod_data:/var/lib/postgresql/data
+      - postgres_prod_data:/var/lib/postgresql
       - ./docker-postgres/init-db-and-user.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
     secrets:
       - postgres_password
@@ -119,7 +119,7 @@ services:
 
   # Log Aggregation (Production)
   fluentd:
-    image: fluent/fluentd:v1.19-debian-1
+    image: fluent/fluentd:v1.20-debian-1
     container_name: authly-fluentd
     volumes:
       - ./docker-compose/fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro

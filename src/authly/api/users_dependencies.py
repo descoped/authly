@@ -3,7 +3,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, status
-from jose import JWTError
+from jwt import PyJWTError
 from psycopg_toolkit import OperationError, RecordNotFoundError
 
 from authly.api.auth_dependencies import oauth2_scheme
@@ -86,7 +86,7 @@ async def _validate_token_and_get_user_id(token: str, token_service: TokenServic
         except ValueError:
             raise credentials_exception from None
 
-    except JWTError:
+    except PyJWTError:
         raise credentials_exception from None
     except Exception as e:
         logger.error(f"Error validating token: {e}")
@@ -271,7 +271,7 @@ async def get_token_scopes(
         logger.debug(f"Extracted scopes from token: {scopes}")
         return scopes
 
-    except JWTError:
+    except PyJWTError:
         raise credentials_exception from None
     except Exception as e:
         logger.error(f"Error extracting scopes from token: {e}")

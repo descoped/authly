@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       pg_version:
-        description: 'PostgreSQL version to build (e.g., 17.2)'
+        description: 'PostgreSQL version to build (e.g., 18.7)'
         required: false
-        default: '17.2'
+        default: '18.7'
       alpine_version:
-        description: 'Alpine version (e.g., 3.22)'
+        description: 'Alpine version (e.g., 3.24)'
         required: false
-        default: '3.22'
+        default: '3.24'
 
 env:
   REGISTRY: ghcr.io
@@ -46,8 +46,8 @@ jobs:
       - name: Set PostgreSQL version
         id: version
         run: |
-          PG_VERSION="${{ github.event.inputs.pg_version || '17.2' }}"
-          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.22' }}"
+          PG_VERSION="${{ github.event.inputs.pg_version || '18.7' }}"
+          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.24' }}"
           echo "pg_version=${PG_VERSION}" >> $GITHUB_OUTPUT
           echo "alpine_version=${ALPINE_VERSION}" >> $GITHUB_OUTPUT
           echo "tag=postgres-builder-${PG_VERSION}-alpine${ALPINE_VERSION}" >> $GITHUB_OUTPUT
@@ -109,8 +109,8 @@ jobs:
       - name: Set PostgreSQL version
         id: version
         run: |
-          PG_VERSION="${{ github.event.inputs.pg_version || '17.2' }}"
-          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.22' }}"
+          PG_VERSION="${{ github.event.inputs.pg_version || '18.7' }}"
+          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.24' }}"
           echo "pg_version=${PG_VERSION}" >> $GITHUB_OUTPUT
           echo "alpine_version=${ALPINE_VERSION}" >> $GITHUB_OUTPUT
           echo "tag=postgres-builder-${PG_VERSION}-alpine${ALPINE_VERSION}" >> $GITHUB_OUTPUT

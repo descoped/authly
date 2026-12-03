@@ -6,7 +6,7 @@ import pytest
 from psycopg import AsyncConnection, AsyncTransaction
 from psycopg_pool import AsyncConnectionPool
 from psycopg_toolkit import Database, DatabaseSettings, TransactionManager
-from testcontainers.postgres import PostgresContainer
+from testcontainers.community.postgres import PostgresContainer
 
 from authly.config import find_root_folder
 
@@ -31,7 +31,7 @@ _db: Database | None = None
 def postgres_container() -> Generator[PostgresContainer, None, None]:
     """Provides a PostgreSQL container for the test session"""
     postgres = PostgresContainer(
-        image="pgvector/pgvector:pg17",
+        image="pgvector/pgvector:pg18",
         username="test",
         password="test",
         dbname="authly_test",

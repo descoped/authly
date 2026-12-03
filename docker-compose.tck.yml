@@ -10,7 +10,7 @@ services:
   
   # MongoDB for conformance suite storage
   tck-mongodb:
-    image: mongo:8.2.1
+    image: mongo:8
     container_name: tck-mongodb
     volumes:
       - tck_mongo_data:/data/db
@@ -88,7 +88,7 @@ services:
   # PostgreSQL - add initialization for test client
   postgres:
     volumes:
-      - postgres_dev_data:/var/lib/postgresql/data
+      - postgres_dev_data:/var/lib/postgresql
       - ./docker-postgres/init-db-and-user.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
       - ./tck/scripts/init-test-client.sql:/docker-entrypoint-initdb.d/02-test-client.sql:ro
 

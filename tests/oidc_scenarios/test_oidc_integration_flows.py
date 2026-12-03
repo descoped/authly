@@ -8,9 +8,9 @@ testing the complete flow from authorization request to token exchange to UserIn
 from datetime import UTC, datetime
 from uuid import uuid4
 
+import jwt
 import pytest
 from fastapi_testing import AsyncTestServer
-from jose import jwt
 from psycopg_toolkit import TransactionManager
 
 from authly.api import auth_router, oauth_router, oidc_router, users_router

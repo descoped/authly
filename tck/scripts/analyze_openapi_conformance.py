@@ -195,7 +195,7 @@ def generate_conformance_matrix():
     jwks = fetch_jwks()
 
     print("📊 Analyzing endpoints...")
-    endpoint_matrix, categories = categorize_endpoints(openapi)
+    endpoint_matrix, _categories = categorize_endpoints(openapi)
 
     print("🔐 Validating cryptographic requirements...")
     crypto_checks = validate_cryptographic_requirements(jwks)

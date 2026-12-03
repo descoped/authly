@@ -570,11 +570,11 @@ class TestAdminSessionManagement:
             "/admin/users/not-a-uuid/sessions",
             headers={"Authorization": f"Bearer {admin_write_token}"},
         )
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
         # Test invalid session ID
         response = await test_server.client.delete(
             f"/admin/users/{uuid4()}/sessions/not-a-uuid",
             headers={"Authorization": f"Bearer {admin_write_token}"},
         )
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT

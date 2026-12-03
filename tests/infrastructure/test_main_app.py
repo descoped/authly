@@ -57,8 +57,8 @@ class TestMainApplicationCreation:
         """Test that create_app includes all required routers."""
         app = create_app()
 
-        # Get all route paths
-        route_paths = [route.path for route in app.routes]
+        # Get all route paths (FastAPI keeps included routers nested in app.routes; the schema lists every path)
+        route_paths = list(app.openapi()["paths"])
 
         # Should include health endpoint
         assert "/health" in route_paths
@@ -77,7 +77,7 @@ class TestMainApplicationCreation:
         with patch.dict(os.environ, {"AUTHLY_API_PREFIX": "/api/v2"}):
             app = create_app()
 
-            route_paths = [route.path for route in app.routes]
+            route_paths = list(app.openapi()["paths"])
             api_v2_paths = [path for path in route_paths if "/api/v2" in path]
             assert len(api_v2_paths) > 0
 
@@ -277,7 +277,7 @@ class TestMainApplicationConfiguration:
             app = create_app()
 
             # Verify custom API prefix is used
-            route_paths = [route.path for route in app.routes]
+            route_paths = list(app.openapi()["paths"])
             custom_api_paths = [path for path in route_paths if "/custom/api/v1" in path]
             assert len(custom_api_paths) > 0
 

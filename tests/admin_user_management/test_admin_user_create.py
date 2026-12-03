@@ -296,7 +296,7 @@ class TestAdminUserCreate:
             headers={"Authorization": f"Bearer {admin_write_token}"},
         )
 
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
     @pytest.mark.asyncio
     async def test_create_user_missing_email(
@@ -317,7 +317,7 @@ class TestAdminUserCreate:
             headers={"Authorization": f"Bearer {admin_write_token}"},
         )
 
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
     @pytest.mark.asyncio
     async def test_create_user_missing_password_and_temp_flag(
@@ -442,7 +442,7 @@ class TestAdminUserCreate:
             headers={"Authorization": f"Bearer {admin_write_token}"},
         )
 
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
         data = await response.json()
         # FastAPI validation error format
         assert data["detail"][0]["msg"] is not None

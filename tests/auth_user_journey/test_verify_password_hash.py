@@ -41,3 +41,23 @@ def test_verify(password_hash):
       AssertionError: If password verification fails.
     """
     assert verify_password("Test123!", password_hash)
+
+
+def test_password_longer_than_72_bytes():
+    """A password over bcrypt's 72-byte limit hashes and verifies instead of raising (bcrypt 5 raises)."""
+    long_password = "Långt-passord-" * 10  # well over 72 bytes in UTF-8
+
+    password_hash = get_password_hash(long_password)
+
+    assert verify_password(long_password, password_hash)
+    assert not verify_password("Test123!", password_hash)
+
+
+def test_long_password_hash_from_bcrypt_4_still_verifies():
+    """bcrypt 4 silently hashed only the first 72 bytes; such stored hashes must keep verifying."""
+    import bcrypt
+
+    long_password = "x" * 100
+    legacy_hash = bcrypt.hashpw(long_password.encode("utf-8")[:72], bcrypt.gensalt()).decode("utf-8")
+
+    assert verify_password(long_password, legacy_hash)

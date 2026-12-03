@@ -234,7 +234,7 @@ async def admin_validation_exception_handler(request: Request, exc: RequestValid
     )
 
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content=error_response.model_dump(exclude_none=True),
     )
 
@@ -310,20 +310,20 @@ def _get_status_code_for_error(error_code: AdminErrorCode) -> int:
         AdminErrorCode.SCOPE_ALREADY_EXISTS: status.HTTP_409_CONFLICT,
         AdminErrorCode.RESOURCE_CONFLICT: status.HTTP_409_CONFLICT,
         # Business rule violations
-        AdminErrorCode.USER_CANNOT_BE_DELETED: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.USER_CANNOT_BE_MODIFIED: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.LAST_ADMIN_PROTECTION: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.SELF_ADMIN_REVOKE_DENIED: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.CLIENT_IN_USE: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.SCOPE_IN_USE: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.SCOPE_REQUIRED: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.OPERATION_NOT_PERMITTED: status.HTTP_422_UNPROCESSABLE_ENTITY,
+        AdminErrorCode.USER_CANNOT_BE_DELETED: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.USER_CANNOT_BE_MODIFIED: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.LAST_ADMIN_PROTECTION: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.SELF_ADMIN_REVOKE_DENIED: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.CLIENT_IN_USE: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.SCOPE_IN_USE: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.SCOPE_REQUIRED: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.OPERATION_NOT_PERMITTED: status.HTTP_422_UNPROCESSABLE_CONTENT,
         # Validation errors
-        AdminErrorCode.VALIDATION_FAILED: status.HTTP_422_UNPROCESSABLE_ENTITY,
+        AdminErrorCode.VALIDATION_FAILED: status.HTTP_422_UNPROCESSABLE_CONTENT,
         AdminErrorCode.INVALID_INPUT: status.HTTP_400_BAD_REQUEST,
         AdminErrorCode.MISSING_REQUIRED_FIELD: status.HTTP_400_BAD_REQUEST,
-        AdminErrorCode.FIELD_VALUE_INVALID: status.HTTP_422_UNPROCESSABLE_ENTITY,
-        AdminErrorCode.CLIENT_INVALID_CONFIG: status.HTTP_422_UNPROCESSABLE_ENTITY,
+        AdminErrorCode.FIELD_VALUE_INVALID: status.HTTP_422_UNPROCESSABLE_CONTENT,
+        AdminErrorCode.CLIENT_INVALID_CONFIG: status.HTTP_422_UNPROCESSABLE_CONTENT,
         # Rate limiting
         AdminErrorCode.RATE_LIMIT_EXCEEDED: status.HTTP_429_TOO_MANY_REQUESTS,
         # System errors
@@ -351,7 +351,7 @@ def _get_admin_error_code_for_status(status_code: int) -> AdminErrorCode:
         status.HTTP_403_FORBIDDEN: AdminErrorCode.INSUFFICIENT_PRIVILEGES,
         status.HTTP_404_NOT_FOUND: AdminErrorCode.USER_NOT_FOUND,  # Generic not found
         status.HTTP_409_CONFLICT: AdminErrorCode.RESOURCE_CONFLICT,
-        status.HTTP_422_UNPROCESSABLE_ENTITY: AdminErrorCode.VALIDATION_FAILED,
+        status.HTTP_422_UNPROCESSABLE_CONTENT: AdminErrorCode.VALIDATION_FAILED,
         status.HTTP_429_TOO_MANY_REQUESTS: AdminErrorCode.RATE_LIMIT_EXCEEDED,
         status.HTTP_500_INTERNAL_SERVER_ERROR: AdminErrorCode.INTERNAL_ERROR,
     }

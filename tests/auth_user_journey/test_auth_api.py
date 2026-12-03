@@ -6,9 +6,9 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
+import jwt
 import pytest
 from fastapi_testing import AsyncTestServer
-from jose import jwt
 from psycopg import AsyncConnection
 from psycopg_toolkit import TransactionManager
 

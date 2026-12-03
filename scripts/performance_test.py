@@ -305,7 +305,7 @@ async def main():
         logging.getLogger().setLevel(logging.DEBUG)
 
     tester = PerformanceTester()
-    results, targets_met = await tester.run_full_performance_test()
+    _results, targets_met = await tester.run_full_performance_test()
 
     return 0 if targets_met else 1
 

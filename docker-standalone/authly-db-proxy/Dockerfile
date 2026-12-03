@@ -1,14 +1,12 @@
-FROM python:3.14-alpine
+FROM python:3.15-alpine
+
+WORKDIR /app
 
 # Install dependencies
-RUN pip install --no-cache-dir \
-    aiohttp \
-    asyncpg \
-    aioredis \
-    PyJWT
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy proxy scripts
-WORKDIR /app
 COPY pg_proxy.py redis_proxy.py ./
 
 # Make scripts executable

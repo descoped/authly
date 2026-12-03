@@ -30,8 +30,9 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
+import jwt
 from fastapi import HTTPException, status
-from jose import JWTError, jwt
+from jwt import PyJWTError
 
 from authly.config import AuthlyConfig
 from authly.oauth.models import OAuthClientModel
@@ -162,7 +163,7 @@ class IDTokenGenerator:
                     detail="No signing key available for ID token generation",
                 )
 
-            # Serialize private key to PEM format for jose library
+            # Serialize private key to PEM format for PyJWT
             from cryptography.hazmat.primitives import serialization
 
             private_key_pem = signing_key.private_key.private_bytes(
@@ -179,7 +180,7 @@ class IDTokenGenerator:
 
             return token
 
-        except JWTError as e:
+        except PyJWTError as e:
             logger.error(f"Failed to generate ID token: {e}")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Failed to generate ID token"
@@ -295,7 +296,7 @@ class IDTokenGenerator:
             if not key_pair:
                 raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid key ID in token")
 
-            # Serialize public key to PEM format for jose library
+            # Serialize public key to PEM format for PyJWT
             from cryptography.hazmat.primitives import serialization
 
             public_key_pem = key_pair.public_key.public_bytes(
@@ -312,7 +313,7 @@ class IDTokenGenerator:
 
             return claims
 
-        except JWTError as e:
+        except PyJWTError as e:
             logger.warning(f"Invalid ID token: {e}")
             # Check if the error is audience-related
             if "audience" in str(e).lower():
@@ -385,14 +386,14 @@ class IDTokenGenerator:
         """
         try:
             # Decode without verification (for extracting user ID only)
-            claims = jwt.get_unverified_claims(token)
+            claims = jwt.decode(token, options={"verify_signature": False})
 
             if IDTokenClaims.SUB not in claims:
                 raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token missing subject claim")
 
             return UUID(claims[IDTokenClaims.SUB])
 
-        except (JWTError, ValueError) as e:
+        except (PyJWTError, ValueError) as e:
             logger.warning(f"Failed to extract user ID from token: {e}")
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token format") from None
 
