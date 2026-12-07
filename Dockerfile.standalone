@@ -14,7 +14,7 @@
 # Allow using a pre-built postgres-builder image for caching
 ARG POSTGRES_BUILDER_IMAGE=""
 ARG PG_VERSION=18.7
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 # Build stage for minimal PostgreSQL
 FROM alpine:${ALPINE_VERSION} AS postgres-builder-build
