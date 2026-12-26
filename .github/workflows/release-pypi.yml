@@ -306,11 +306,11 @@ jobs:
     - name: Check for existing postgres-builder image
       id: check-postgres-builder
       run: |
-        # PostgreSQL version tag - update this when PostgreSQL version changes
-        # This should match the version in Dockerfile.standalone (ARG PG_VERSION)
-        # When updating, also increment to force a rebuild of the cached image
-        PG_VERSION="18.7"
-        PG_TAG="postgres-builder-${PG_VERSION}-alpine3.24"
+        # Dockerfile.standalone has the versions, and Renovate updates them there.
+        PG_VERSION=$(sed -n 's/^ARG PG_VERSION=//p' Dockerfile.standalone | head -n 1)
+        ALPINE_VERSION=$(sed -n 's/^ARG ALPINE_VERSION=//p' Dockerfile.standalone | head -n 1)
+        [[ -n "$PG_VERSION" && -n "$ALPINE_VERSION" ]] || { echo "::error::no versions in Dockerfile.standalone"; exit 1; }
+        PG_TAG="postgres-builder-${PG_VERSION}-alpine${ALPINE_VERSION}"
         
         # Try to pull the postgres-builder image from GitHub packages
         # This image should be pre-built by the build-postgres-cache.yml workflow

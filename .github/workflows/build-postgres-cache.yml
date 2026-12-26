@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       pg_version:
-        description: 'PostgreSQL version to build (e.g., 18.7)'
+        description: 'PostgreSQL version to build; empty: the one in Dockerfile.standalone'
         required: false
-        default: '18.7'
+        default: ''
       alpine_version:
-        description: 'Alpine version (e.g., 3.24)'
+        description: 'Alpine version; empty: the one in Dockerfile.standalone'
         required: false
-        default: '3.24'
+        default: ''
 
 env:
   REGISTRY: ghcr.io
@@ -46,8 +46,10 @@ jobs:
       - name: Set PostgreSQL version
         id: version
         run: |
-          PG_VERSION="${{ github.event.inputs.pg_version || '18.7' }}"
-          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.24' }}"
+          PG_VERSION="${{ github.event.inputs.pg_version }}"
+          PG_VERSION="${PG_VERSION:-$(sed -n 's/^ARG PG_VERSION=//p' Dockerfile.standalone | head -n 1)}"
+          ALPINE_VERSION="${{ github.event.inputs.alpine_version }}"
+          ALPINE_VERSION="${ALPINE_VERSION:-$(sed -n 's/^ARG ALPINE_VERSION=//p' Dockerfile.standalone | head -n 1)}"
           echo "pg_version=${PG_VERSION}" >> $GITHUB_OUTPUT
           echo "alpine_version=${ALPINE_VERSION}" >> $GITHUB_OUTPUT
           echo "tag=postgres-builder-${PG_VERSION}-alpine${ALPINE_VERSION}" >> $GITHUB_OUTPUT
@@ -109,8 +111,10 @@ jobs:
       - name: Set PostgreSQL version
         id: version
         run: |
-          PG_VERSION="${{ github.event.inputs.pg_version || '18.7' }}"
-          ALPINE_VERSION="${{ github.event.inputs.alpine_version || '3.24' }}"
+          PG_VERSION="${{ github.event.inputs.pg_version }}"
+          PG_VERSION="${PG_VERSION:-$(sed -n 's/^ARG PG_VERSION=//p' Dockerfile.standalone | head -n 1)}"
+          ALPINE_VERSION="${{ github.event.inputs.alpine_version }}"
+          ALPINE_VERSION="${ALPINE_VERSION:-$(sed -n 's/^ARG ALPINE_VERSION=//p' Dockerfile.standalone | head -n 1)}"
           echo "pg_version=${PG_VERSION}" >> $GITHUB_OUTPUT
           echo "alpine_version=${ALPINE_VERSION}" >> $GITHUB_OUTPUT
           echo "tag=postgres-builder-${PG_VERSION}-alpine${ALPINE_VERSION}" >> $GITHUB_OUTPUT
