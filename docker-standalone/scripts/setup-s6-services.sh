@@ -56,7 +56,8 @@ EOF
 # Create Authly init script
 cat > /etc/s6-overlay/s6-rc.d/authly-init/up << 'EOF'
 #!/command/execlineb -P
-foreground { s6-sleep 3 }
+# The first start creates the database cluster, which takes longer on a slow machine.
+foreground { timeout 60 sh -c "until psql -h /run/postgresql -U authly -d postgres -c 'select 1' >/dev/null 2>&1; do sleep 1; done" }
 foreground {
     s6-setuidgid authly
     sh -c "
