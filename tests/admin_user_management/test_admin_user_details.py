@@ -6,7 +6,7 @@ including permissions, field visibility, and active session counting.
 """
 
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -134,7 +134,7 @@ class TestAdminUserDetails:
                     token_jti=f"test-jti-{uuid4().hex}",
                     token_value=f"test-token-{i}",
                     scope="openid profile",
-                    expires_at=datetime.now(UTC).replace(day=30),  # Valid future date
+                    expires_at=datetime.now(UTC) + timedelta(days=1),
                     invalidated=False,
                     created_at=datetime.now(UTC),
                 )
